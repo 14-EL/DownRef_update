@@ -1,0 +1,77 @@
+{
+  "catalogVersion": 1,
+  "updatedAt": "2026-11-24T20:00:00Z",
+  "mirrors": {
+    "instagram": [
+      "https://eeinstagram.com",
+      "https://uuinstagram.com",
+      "https://fxig.seria.moe",
+      "https://vxinstagram.com",
+      "https://kkinstagram.com"
+    ],
+    "twitter_gateways": [
+      "https://api.fxtwitter.com",
+      "https://api.vxtwitter.com"
+    ],
+    "twitter_translate_mirrors": [
+      "https://translate.googleapis.com",
+      "https://lingva.ml"
+    ],
+    "youtube_instances": [
+      "https://inv.nadeko.net",
+      "https://invidious.nerdvpn.de",
+      "https://pipedapi.kavin.rocks"
+    ],
+    "cobalt_instances": [
+      "https://api.cobalt.tools"
+    ]
+  },
+  "recipes": [
+    {
+      "id": "ig_extra_v1",
+      "name": "Respaldo Instagram (Remoto)",
+      "description": "Método opcional por API JSON",
+      "version": 1,
+      "platform": "INSTAGRAM",
+      "priority": 10,
+      "endpoint": "https://mi-servicio.ejemplo/api/extract",
+      "method": "POST",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "bodyTemplate": "{\"url\": \"{{URL}}\"}",
+      "mediaArrayPath": "data.items",
+      "urlKey": "url",
+      "typeKey": "type",
+      "thumbnailKey": "thumbnail",
+      "descriptionPath": "data.caption",
+      "authorPath": "data.author.name"
+    }
+  ],
+  "rules": {
+    "description": {
+      "extraStripPatterns": [],
+      "extraReplaceRules": [],
+      "maxCaptionLength": 1024,
+      "translationSeparator": "\n\n—\n"
+    },
+    "author": {
+      "extraInvalidPlaceholders": ["vxinstagram", "ddinstagram"],
+      "hyperlinkFormat": "<a href=\"{URL}\">{NOMBRE}</a>",
+      "profileUrlTemplates": {}
+    },
+    "buttons": {
+      "viewOriginalLabel": "Ver publicación original",
+      "authorProfileLabel": "Ir al perfil",
+      "defaultButtonMessageText": "Enlaces y acciones de la publicación:",
+      "resetToDefaultsAfterSend": true,
+      "defaultViewOriginal": true,
+      "defaultAuthorProfile": true
+    },
+    "bot": {
+      "apiBaseUrl": "https://api.telegram.org",
+      "maxFileSizeMb": 50,
+      "getUpdatesLimit": 50
+    }
+  }
+}
