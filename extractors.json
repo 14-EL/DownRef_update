@@ -1,6 +1,6 @@
 {
-  "catalogVersion": 1,
-  "updatedAt": "2026-11-24T20:00:00Z",
+  "catalogVersion": 2,
+  "updatedAt": "2026-11-29T16:00:00Z",
   "mirrors": {
     "instagram": [
       "https://eeinstagram.com",
@@ -22,6 +22,9 @@
       "https://invidious.nerdvpn.de",
       "https://pipedapi.kavin.rocks"
     ],
+    "tiktok_endpoints": [
+      "https://www.tikwm.com/api"
+    ],
     "cobalt_instances": [
       "https://api.cobalt.tools"
     ]
@@ -29,11 +32,12 @@
   "recipes": [
     {
       "id": "ig_extra_v1",
-      "name": "Respaldo Instagram (Remoto)",
-      "description": "Método opcional por API JSON",
-      "version": 1,
+      "name": "Respaldo Instagram (API JSON)",
+      "description": "Método opcional por API JSON (soporta rutas anidadas y _root)",
+      "version": 2,
       "platform": "INSTAGRAM",
       "priority": 10,
+      "responseFormat": "JSON",
       "endpoint": "https://mi-servicio.ejemplo/api/extract",
       "method": "POST",
       "headers": {
@@ -46,6 +50,22 @@
       "thumbnailKey": "thumbnail",
       "descriptionPath": "data.caption",
       "authorPath": "data.author.name"
+    },
+    {
+      "id": "ig_html_carousel_ejemplo",
+      "name": "Mirror HTML Carrusel IG (Ejemplo)",
+      "description": "Receta HTML con sondeo por índice para mirrors de Instagram",
+      "version": 1,
+      "platform": "INSTAGRAM",
+      "priority": 12,
+      "responseFormat": "HTML",
+      "endpoint": "https://mi-mirror.ejemplo/p/{{SHORTCODE}}/",
+      "method": "GET",
+      "headers": {
+        "User-Agent": "TelegramBot (like TwitterBot)"
+      },
+      "htmlMediaRegex": "",
+      "carouselProbeTemplate": "https://mi-mirror.ejemplo/p/{{SHORTCODE}}/{{IDX}}"
     }
   ],
   "rules": {
@@ -72,6 +92,29 @@
       "apiBaseUrl": "https://api.telegram.org",
       "maxFileSizeMb": 50,
       "getUpdatesLimit": 50
+    },
+    "extraction": {
+      "instagram": {
+        "graphqlDocIds": [
+          "8845758582119845",
+          "10015901848480474"
+        ],
+        "carouselProbeTemplates": [
+          "{host}/p/{shortcode}/{idx}",
+          "{host}/p/{shortcode}/?img_index={idx}",
+          "{host}/offload/{shortcode}/{idx}",
+          "{host}/images/{shortcode}/{idx}",
+          "{host}/videos/{shortcode}/{idx}"
+        ],
+        "extraMirrorHosts": [],
+        "blockedDeadMirrorHosts": [
+          "ddinstagram.com",
+          "instagramez.com"
+        ],
+        "extraHtmlMediaRegexes": [],
+        "mirrorBotUserAgent": "TelegramBot (like TwitterBot)"
+      },
+      "probeCarouselOnSingleImage": true
     }
   }
 }
