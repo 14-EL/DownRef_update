@@ -1,6 +1,6 @@
 {
-  "catalogVersion": 2,
-  "updatedAt": "2026-11-29T16:00:00Z",
+  "catalogVersion": 3,
+  "updatedAt": "2026-12-02T12:00:00Z",
   "mirrors": {
     "instagram": [
       "https://eeinstagram.com",
@@ -29,70 +29,8 @@
       "https://api.cobalt.tools"
     ]
   },
-  "recipes": [
-    {
-      "id": "ig_extra_v1",
-      "name": "Respaldo Instagram (API JSON)",
-      "description": "Método opcional por API JSON (soporta rutas anidadas y _root)",
-      "version": 2,
-      "platform": "INSTAGRAM",
-      "priority": 10,
-      "responseFormat": "JSON",
-      "endpoint": "https://mi-servicio.ejemplo/api/extract",
-      "method": "POST",
-      "headers": {
-        "Accept": "application/json"
-      },
-      "bodyTemplate": "{\"url\": \"{{URL}}\"}",
-      "mediaArrayPath": "data.items",
-      "urlKey": "url",
-      "typeKey": "type",
-      "thumbnailKey": "thumbnail",
-      "descriptionPath": "data.caption",
-      "authorPath": "data.author.name"
-    },
-    {
-      "id": "ig_html_carousel_ejemplo",
-      "name": "Mirror HTML Carrusel IG (Ejemplo)",
-      "description": "Receta HTML con sondeo por índice para mirrors de Instagram",
-      "version": 1,
-      "platform": "INSTAGRAM",
-      "priority": 12,
-      "responseFormat": "HTML",
-      "endpoint": "https://mi-mirror.ejemplo/p/{{SHORTCODE}}/",
-      "method": "GET",
-      "headers": {
-        "User-Agent": "TelegramBot (like TwitterBot)"
-      },
-      "htmlMediaRegex": "",
-      "carouselProbeTemplate": "https://mi-mirror.ejemplo/p/{{SHORTCODE}}/{{IDX}}"
-    }
-  ],
+  "recipes": [],
   "rules": {
-    "description": {
-      "extraStripPatterns": [],
-      "extraReplaceRules": [],
-      "maxCaptionLength": 1024,
-      "translationSeparator": "\n\n—\n"
-    },
-    "author": {
-      "extraInvalidPlaceholders": ["vxinstagram", "ddinstagram"],
-      "hyperlinkFormat": "<a href=\"{URL}\">{NOMBRE}</a>",
-      "profileUrlTemplates": {}
-    },
-    "buttons": {
-      "viewOriginalLabel": "Ver publicación original",
-      "authorProfileLabel": "Ir al perfil",
-      "defaultButtonMessageText": "Enlaces y acciones de la publicación:",
-      "resetToDefaultsAfterSend": true,
-      "defaultViewOriginal": true,
-      "defaultAuthorProfile": true
-    },
-    "bot": {
-      "apiBaseUrl": "https://api.telegram.org",
-      "maxFileSizeMb": 50,
-      "getUpdatesLimit": 50
-    },
     "extraction": {
       "instagram": {
         "graphqlDocIds": [
